@@ -1,0 +1,258 @@
+{
+  "entities": {
+    "PlayerProfile": {
+      "title": "PlayerProfile",
+      "description": "Public player progression, avatar, status, and optional consented location",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "username": { "type": "string", "minLength": 3, "maxLength": 20, "pattern": "^[a-zA-Z0-9_]{3,20}$" },
+        "usernameLower": { "type": "string", "minLength": 3, "maxLength": 20, "pattern": "^[a-z0-9_]{3,20}$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "avatarId": { "type": "string", "enum": ["striker", "phantom", "titan", "vanguard"] },
+        "photoUrl": { "type": "string", "maxLength": 500 },
+        "level": { "type": "integer" },
+        "xp": { "type": "integer" },
+        "energyPoints": { "type": "integer" },
+        "matchesPlayed": { "type": "integer" },
+        "matchesWon": { "type": "integer" },
+        "missionsCompleted": { "type": "integer" },
+        "tagsScored": { "type": "integer" },
+        "markersCaptured": { "type": "integer" },
+        "achievements": { "type": "array" },
+        "onlineStatus": { "type": "string", "enum": ["online", "in_match", "offline"] },
+        "shareLocationWithFriends": { "type": "boolean" },
+        "approximateLat": { "type": "number" },
+        "approximateLng": { "type": "number" },
+        "lastSeenAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "uid",
+        "username",
+        "usernameLower",
+        "displayName",
+        "avatarId",
+        "level",
+        "xp",
+        "energyPoints",
+        "matchesPlayed",
+        "matchesWon",
+        "missionsCompleted",
+        "tagsScored",
+        "markersCaptured",
+        "achievements",
+        "onlineStatus",
+        "shareLocationWithFriends",
+        "lastSeenAt",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PlayerPrivateAccount": {
+      "title": "PlayerPrivateAccount",
+      "description": "Isolated PII and private device consent settings for a player",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "soundEffects": { "type": "boolean" },
+        "haptics": { "type": "boolean" },
+        "arQuality": { "type": "string", "enum": ["high", "balanced"] },
+        "locationConsent": { "type": "boolean" },
+        "cameraConsent": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "soundEffects", "haptics", "arQuality", "locationConsent", "cameraConsent", "updatedAt"]
+    },
+    "UsernameClaim": {
+      "title": "UsernameClaim",
+      "description": "Enforces globally unique player usernames",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "username": { "type": "string", "minLength": 3, "maxLength": 20, "pattern": "^[a-zA-Z0-9_]{3,20}$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "username", "createdAt"]
+    },
+    "FriendRequest": {
+      "title": "FriendRequest",
+      "description": "Friend invitation between two players",
+      "type": "object",
+      "properties": {
+        "fromUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "toUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fromUsername": { "type": "string", "minLength": 3, "maxLength": 20 },
+        "toUsername": { "type": "string", "minLength": 3, "maxLength": 20 },
+        "fromAvatarId": { "type": "string", "enum": ["striker", "phantom", "titan", "vanguard"] },
+        "status": { "type": "string", "enum": ["pending", "accepted", "rejected"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["fromUid", "toUid", "fromUsername", "toUsername", "fromAvatarId", "status", "createdAt", "updatedAt"]
+    },
+    "Friendship": {
+      "title": "Friendship",
+      "description": "Accepted bidirectional friendship between two players",
+      "type": "object",
+      "properties": {
+        "participants": { "type": "array" },
+        "uidA": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "uidB": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "requestId": { "type": "string", "minLength": 3, "maxLength": 256, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["participants", "uidA", "uidB", "createdBy", "requestId", "createdAt"]
+    },
+    "Conversation": {
+      "title": "Conversation",
+      "description": "Direct or group chat thread between players",
+      "type": "object",
+      "properties": {
+        "type": { "type": "string", "enum": ["direct", "group"] },
+        "title": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "memberUids": { "type": "array" },
+        "lastMessageText": { "type": "string", "maxLength": 200 },
+        "lastSenderUid": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["type", "title", "createdBy", "memberUids", "lastMessageText", "lastSenderUid", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Real-time text message inside a conversation",
+      "type": "object",
+      "properties": {
+        "senderUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderUsername": { "type": "string", "minLength": 3, "maxLength": 20 },
+        "text": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "deliveredTo": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["senderUid", "senderUsername", "text", "deliveredTo", "createdAt"]
+    },
+    "ArenaZone": {
+      "title": "ArenaZone",
+      "description": "Player-created virtual game zone or mission checkpoint on the GPS World Map",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 3, "maxLength": 60 },
+        "zoneType": { "type": "string", "enum": ["zone", "capture_point", "energy_field", "checkpoint"] },
+        "lat": { "type": "number" },
+        "lng": { "type": "number" },
+        "radiusMeters": { "type": "number" },
+        "visibility": { "type": "string", "enum": ["public", "private"] },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "creatorUsername": { "type": "string", "minLength": 3, "maxLength": 20 },
+        "rewardXp": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "zoneType", "lat", "lng", "radiusMeters", "visibility", "createdBy", "creatorUsername", "rewardXp", "createdAt"]
+    },
+    "MultiplayerRoom": {
+      "title": "MultiplayerRoom",
+      "description": "Persistent lobby metadata and invite list for a multiplayer AR room",
+      "type": "object",
+      "properties": {
+        "roomCode": { "type": "string", "minLength": 4, "maxLength": 16, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "hostUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "hostUsername": { "type": "string", "minLength": 3, "maxLength": 20 },
+        "name": { "type": "string", "minLength": 3, "maxLength": 50 },
+        "mode": { "type": "string", "enum": ["capture_marker", "virtual_tag", "energy_rush", "team_territory"] },
+        "isPrivate": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["lobby", "active", "finished"] },
+        "maxPlayers": { "type": "integer" },
+        "memberUids": { "type": "array" },
+        "invitedUids": { "type": "array" },
+        "centerLat": { "type": "number" },
+        "centerLng": { "type": "number" },
+        "radiusMeters": { "type": "number" },
+        "roundDurationSec": { "type": "integer" },
+        "winner": { "type": "string", "maxLength": 60 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "roomCode",
+        "hostUid",
+        "hostUsername",
+        "name",
+        "mode",
+        "isPrivate",
+        "status",
+        "maxPlayers",
+        "memberUids",
+        "invitedUids",
+        "centerLat",
+        "centerLng",
+        "radiusMeters",
+        "roundDurationSec",
+        "winner",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "MissionCompletion": {
+      "title": "MissionCompletion",
+      "description": "Recorded mission completion reward for a player",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "missionKey": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "title": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "category": { "type": "string", "enum": ["find_object", "gps_checkpoint", "collect_energy", "timed_challenge", "hidden_ar", "territory"] },
+        "xpEarned": { "type": "integer" },
+        "energyEarned": { "type": "integer" },
+        "completedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "missionKey", "title", "category", "xpEarned", "energyEarned", "completedAt"]
+    }
+  },
+  "firestore": {
+    "/players/{uid}": {
+      "schema": { "$ref": "#/entities/PlayerProfile" },
+      "description": "Public player profile without PII"
+    },
+    "/players/{uid}/private/{docId}": {
+      "schema": { "$ref": "#/entities/PlayerPrivateAccount" },
+      "description": "Owner-only PII and consent settings"
+    },
+    "/players/{uid}/missionCompletions/{completionId}": {
+      "schema": { "$ref": "#/entities/MissionCompletion" },
+      "description": "Owner-only mission completion records"
+    },
+    "/usernames/{usernameLower}": {
+      "schema": { "$ref": "#/entities/UsernameClaim" },
+      "description": "Global unique username registry"
+    },
+    "/friendRequests/{requestId}": {
+      "schema": { "$ref": "#/entities/FriendRequest" },
+      "description": "Friend invitations between players"
+    },
+    "/friendships/{pairId}": {
+      "schema": { "$ref": "#/entities/Friendship" },
+      "description": "Accepted friendships between two players"
+    },
+    "/conversations/{convId}": {
+      "schema": { "$ref": "#/entities/Conversation" },
+      "description": "Direct and group chat conversations"
+    },
+    "/conversations/{convId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Messages belonging to a conversation"
+    },
+    "/arenaZones/{zoneId}": {
+      "schema": { "$ref": "#/entities/ArenaZone" },
+      "description": "Player-created virtual game zones and mission spots"
+    },
+    "/rooms/{roomId}": {
+      "schema": { "$ref": "#/entities/MultiplayerRoom" },
+      "description": "Multiplayer room metadata and invites"
+    }
+  }
+}

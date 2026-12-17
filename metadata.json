@@ -1,0 +1,11 @@
+{
+  "name": "REAL ARENA",
+  "description": "Multiplayer Augmented Reality GPS tactical arena game with live camera AR markers, interactive Google Maps zones, real-time WebSocket multiplayer, friends, and squad chat.\n",
+  "requestFramePermissions": [
+    "camera",
+    "geolocation"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
